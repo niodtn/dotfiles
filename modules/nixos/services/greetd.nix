@@ -16,17 +16,15 @@ in {
 
   config = lib.mkIf cfg {
     flake.aspects.services.nixos = lib.mkMerge [
-      ({config, ...}: {
-        services.greetd = {
-          enable = true;
-          settings.default_session = {
-            user = config.host.hostName;
-          };
-        };
-      })
+      {
+        services.greetd.enable = true;
+      }
 
       (lib.mkIf isNiri ({config, ...}: {
-        services.greetd.settings.default_session.command = "dbus-run-session ${config.programs.niri.package}/bin/niri";
+        services.greetd.settings.default_session = {
+          command = "dbus-run-session ${config.programs.niri.package}/bin/niri";
+          user = config.host.userName;
+        };
         systemd.user.services.niri.enableDefaultPath = false;
       }))
     ];
