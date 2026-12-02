@@ -13,7 +13,7 @@ in {
   };
 
   config = lib.mkIf cfg {
-    flake.aspects.docker.nixos = {
+    flake.aspects.nixos.nixos = {
       config,
       pkgs,
       ...
