@@ -43,7 +43,6 @@ in {
         onePassword
 
         zen-browser
-        zed-editor
         obsidian
 
         {

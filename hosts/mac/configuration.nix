@@ -19,7 +19,6 @@ in {
       cryptomator
 
       zen-browser
-      zed-editor
       obsidian
 
       ({config, ...}: {

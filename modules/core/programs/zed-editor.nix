@@ -1,10 +1,19 @@
-{lib, ...}: let
-  common = {
-    config,
-    pkgs,
-    ...
-  }: {
-    home-manager.users.${config.host.userName} = lib.mkMerge [
+{
+  config,
+  lib,
+  ...
+}: let
+  cfg = config.programs.zed-editor;
+in {
+  options = {
+    programs.zed-editor = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+    };
+  };
+
+  config = lib.mkIf cfg {
+    flake.aspects.core.homeManager = lib.mkMerge [
       # Base
       {
         programs.zed-editor = {
@@ -29,7 +38,7 @@
       }
 
       # Nix
-      {
+      ({pkgs, ...}: {
         home.packages = [
           pkgs.nixd
           pkgs.nil
@@ -46,7 +55,7 @@
             };
           };
         };
-      }
+      })
 
       # Python
       {
@@ -59,13 +68,5 @@
         };
       }
     ];
-  };
-in {
-  flake.aspects = {aspects, ...}: {
-    zed-editor = {
-      includes = with aspects; [vcs];
-      nixos = common;
-      darwin = common;
-    };
   };
 }

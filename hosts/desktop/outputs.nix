@@ -19,11 +19,11 @@ inputs.flake-parts.lib.mkFlake {inherit inputs;} {
     it8613e = true;
   };
 
-  nixos= {
+  nixos = {
     network = true;
     wayland.plasma = true;
   };
-  
+
   services = {
     openssh = true;
     tailscale = true;
@@ -35,6 +35,7 @@ inputs.flake-parts.lib.mkFlake {inherit inputs;} {
     git = true;
 
     ghostty = true;
+    zed-editor = true;
   };
 
   gaming = {
