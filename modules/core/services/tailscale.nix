@@ -2,7 +2,10 @@
   lib,
   config,
   ...
-}: {
+}: let
+  cfg = config.services.tailscale;
+  homebrewEnabled = config.inputs.nix-homebrew;
+in {
   options = {
     services.tailscale = lib.mkOption {
       type = lib.types.bool;
@@ -10,14 +13,17 @@
     };
   };
 
-  config = lib.mkIf config.services.tailscale {
+  config = lib.mkIf cfg {
     flake.aspects.core = {
       nixos = {
         services.tailscale.enable = true;
-        networking.firewall.trustedInterfaces = ["tailscale0"];        
+        networking.firewall.trustedInterfaces = ["tailscale0"];
       };
-      
-      darwin = {pkgs, ...}: {environment.systemPackages = [pkgs.tailscale-gui];};
+
+      darwin =
+        if homebrewEnabled
+        then {pkgs, ...}: {environment.systemPackages = [pkgs.tailscale-gui];}
+        else {homebrew.casks = ["tailscale-app"];};
     };
   };
 }
