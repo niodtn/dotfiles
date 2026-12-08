@@ -14,15 +14,6 @@
   config = lib.mkIf config.inputs.nix-homebrew {
     flake-file.inputs = {
       nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-
-      homebrew-core = {
-        url = "github:homebrew/homebrew-core";
-        flake = false;
-      };
-      homebrew-cask = {
-        url = "github:homebrew/homebrew-cask";
-        flake = false;
-      };
     };
 
     flake.aspects.core.darwin = {config, ...}: {
@@ -30,22 +21,20 @@
 
       homebrew = {
         enable = true;
-        onActivation.cleanup = "zap";
-        onActivation.upgrade = true;
+        onActivation = {
+          upgrade = true;
+          autoUpdate = true;
+
+          cleanup = "zap";
+        };
         brews = ["mas"];
-        taps = builtins.attrNames config.nix-homebrew.taps;
       };
 
       nix-homebrew = {
         enable = true;
         user = config.host.userName;
-        enableRosetta = true;
+        # enableRosetta = true;
         autoMigrate = true;
-
-        taps = {
-          "homebrew/homebrew-core" = inputs.homebrew-core;
-          "homebrew/homebrew-cask" = inputs.homebrew-cask;
-        };
       };
     };
   };
