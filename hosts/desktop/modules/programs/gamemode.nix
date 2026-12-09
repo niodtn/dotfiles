@@ -1,19 +1,19 @@
 {
-  lib,
   config,
+  lib,
   ...
 }: let
-  cfg = config.gaming.gamemode;
+  cfg = config.programs.gamemode;
 in {
   options = {
-    gaming.gamemode = lib.mkOption {
+    programs.gamemode = lib.mkOption {
       type = lib.types.bool;
       default = false;
     };
   };
 
   config = lib.mkIf cfg {
-    flake.aspects.desktop.nixos = {config, ...}: {
+    flake.aspects.nixos.nixos = {config, ...}: {
       programs.gamemode.enable = true;
       users.users.${config.host.userName}.extraGroups = ["gamemode"];
     };

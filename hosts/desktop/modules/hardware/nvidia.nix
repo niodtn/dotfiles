@@ -13,7 +13,7 @@ in {
   };
 
   config = lib.mkIf cfg {
-    flake.aspects.desktop.nixos = lib.mkMerge [
+    flake.aspects.nixos.nixos = lib.mkMerge [
       {
         boot = {
           blacklistedKernelModules = ["nouveau"]; # block open source driver

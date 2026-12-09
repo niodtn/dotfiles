@@ -3,10 +3,10 @@
   config,
   ...
 }: let
-  cfg = config.hardware.airpods;
+  cfg = config.programs.librepods;
 in {
   options = {
-    hardware.airpods = lib.mkOption {
+    programs.librepods = lib.mkOption {
       type = lib.types.bool;
       default = false;
     };
@@ -15,10 +15,10 @@ in {
   config = lib.mkIf cfg {
     hardware.bluetooth = true;
 
-    flake.aspects.desktop.nixos = {config, ...}: {
-      services.pipewire.wireplumber.enable = true;
-
+    flake.aspects.nixos.nixos = {config, ...}: {
       programs.librepods.enable = true;
+
+      services.pipewire.wireplumber.enable = true;
       users.users.${config.host.userName}.extraGroups = ["librepods"];
     };
   };

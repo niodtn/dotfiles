@@ -1,19 +1,19 @@
 {
-  lib,
   config,
+  lib,
   ...
 }: let
-  cfg = config.gaming.ananicy;
+  cfg = config.services.ananicy;
 in {
   options = {
-    gaming.ananicy = lib.mkOption {
+    services.ananicy = lib.mkOption {
       type = lib.types.bool;
       default = false;
     };
   };
 
   config = lib.mkIf cfg {
-    flake.aspects.desktop.nixos = {pkgs, ...}: {
+    flake.aspects.nixos.nixos = {pkgs, ...}: {
       services.ananicy = {
         enable = true;
         package = pkgs.ananicy-cpp;

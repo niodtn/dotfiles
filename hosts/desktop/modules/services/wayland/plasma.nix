@@ -1,13 +1,11 @@
 {
-  config,
   lib,
+  config,
   ...
-}: let
-  cfg = config.nixos.wayland.plasma;
-in {
-  config = lib.mkIf cfg {
-    flake.aspects.wayland.nixos = {config, ...}: {
-      home-manager.users.${config.host.userName}.programs.plasma = {
+}: {
+  config = lib.mkIf config.nixos.wayland.plasma {
+    flake.aspects.nixos.homeManager = {
+      programs.plasma = {
         workspace.wallpaper = "/home/niodtn/Pictures/Wallpapers/Palette 08.jpg";
 
         input.mice = [

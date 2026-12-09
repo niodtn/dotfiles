@@ -15,7 +15,6 @@ inputs.flake-parts.lib.mkFlake {inherit inputs;} {
     amd = true;
     nvidia = true;
     disko = true;
-    airpods = true;
     it8613e = true;
   };
 
@@ -36,14 +35,6 @@ inputs.flake-parts.lib.mkFlake {inherit inputs;} {
 
     ghostty = true;
     zed-editor = true;
-  };
-
-  gaming = {
-    steam = true;
-    minecraft = true;
-    games = {
-      roblox = true;
-    };
   };
 
   # etc.noctalia = true;

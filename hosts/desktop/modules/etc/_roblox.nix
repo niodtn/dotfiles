@@ -14,7 +14,7 @@ in {
 
   config = lib.mkIf cfg {
     inputs.nix-flatpak = true;
-    gaming.ananicy = true;
+    programs.ananicy = true;
 
     flake.aspects.desktop.nixos = {
       services = {

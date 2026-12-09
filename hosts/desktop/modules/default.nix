@@ -1,5 +1,5 @@
 {inputs, ...}: {
   imports = [
-    (inputs.import-tree [./etc ./hardware ./wayland])
+    (inputs.import-tree [./hardware ./programs ./services])
   ];
 }

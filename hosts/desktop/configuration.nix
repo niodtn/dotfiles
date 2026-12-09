@@ -33,10 +33,8 @@ in {
 
       modules = with self.modules.nixos; [
         core
+        nixos
         {host = {inherit system;};}
-
-        wayland
-        desktop
 
         # --- old ---
 

@@ -1,19 +1,19 @@
 {
-  lib,
   config,
+  lib,
   ...
 }: let
-  cfg = config.gaming.gamescope;
+  cfg = config.programs.gamescope;
 in {
   options = {
-    gaming.gamescope = lib.mkOption {
+    programs.gamescope = lib.mkOption {
       type = lib.types.bool;
       default = false;
     };
   };
 
   config = lib.mkIf cfg {
-    flake.aspects.desktop.nixos = {
+    flake.aspects.nixos.nixos = {
       programs.gamescope = {
         enable = true;
         capSysNice = false;
