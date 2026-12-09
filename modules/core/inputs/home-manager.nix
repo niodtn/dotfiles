@@ -27,7 +27,7 @@
             backupFileExtension = "backup";
 
             users.${config.host.userName} = {
-              imports = [self.modules.homeManager.core];
+              imports = builtins.attrValues self.modules.homeManager;
               programs.man.enable = false;
             };
           };
