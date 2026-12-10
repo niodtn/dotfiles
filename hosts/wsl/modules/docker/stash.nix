@@ -1,5 +1,5 @@
 {lib, ...}: {
-  nixos.docker = true;
+  nixos.docker.enable = true;
 
   flake.aspects.docker.nixos = lib.mkMerge [
     ({...}: let

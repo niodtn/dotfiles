@@ -1,9 +1,6 @@
-{
-  lib,
-  ...
-}: {
-  inputs.docker = true;
-    
+{lib, ...}: {
+  nixos.docker.enable = true;
+
   flake.aspects.asahi.nixos = lib.mkMerge [
     ({...}: let
       lanraragiDir = "/home/niodtn/lanraragi";
@@ -35,10 +32,7 @@
       ];
     })
 
-    ({
-      pkgs,
-      ...
-    }: let
+    ({pkgs, ...}: let
       lrrReactSrc = pkgs.fetchFromGitHub {
         owner = "hibikikuze4dan";
         repo = "lanraragi-react-web-v2";
@@ -55,7 +49,7 @@
           SED="${pkgs.gnused}/bin/sed"
           $SED -i 's|FROM node:20-alpine|FROM docker.io/library/node:20-alpine|g' /tmp/lrr-react-build/Dockerfile
           $SED -i 's|FROM nginx:alpine|FROM docker.io/library/nginx:alpine|g' /tmp/lrr-react-build/Dockerfile
-          
+
           ${pkgs.podman}/bin/podman build -t localhost/lrr-react-local:latest /tmp/lrr-react-build
         '';
       };

@@ -1,6 +1,6 @@
 {inputs, ...}: {
   imports = [
-    (inputs.import-tree [./programs ./services])
+    (inputs.import-tree [./docker ./programs ./services])
   ];
 
   flake.aspects.core.nixos = {config, ...}: {

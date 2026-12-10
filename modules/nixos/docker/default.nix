@@ -3,21 +3,17 @@
   lib,
   ...
 }: let
-  cfg = config.nixos.docker;
+  cfg = config.nixos.docker.enable;
 in {
   options = {
-    nixos.docker = lib.mkOption {
+    nixos.docker.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
     };
   };
 
   config = lib.mkIf cfg {
-    flake.aspects.nixos.nixos = {
-      config,
-      pkgs,
-      ...
-    }: {
+    flake.aspects.nixos.nixos = {config, ...}: {
       users.users.${config.host.userName}.extraGroups = ["podman"];
 
       virtualisation = {
@@ -29,11 +25,6 @@ in {
           defaultNetwork.settings.dns_enabled = true;
         };
       };
-
-      environment.systemPackages = with pkgs; [
-        # podman-compose
-        # podman-tui
-      ];
-    };    
+    };
   };
 }
