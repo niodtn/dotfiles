@@ -24,6 +24,8 @@ inputs.flake-parts.lib.mkFlake {inherit inputs;} {
     zellij = true;
   };
 
+  nixos.docker.lanraragi = true;
+
   flake.aspects.core.nixos = {config, ...}: {
     host.hostName = baseNameOf ./.;
 

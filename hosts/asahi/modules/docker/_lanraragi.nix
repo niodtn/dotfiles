@@ -2,36 +2,6 @@
   nixos.docker.enable = true;
 
   flake.aspects.asahi.nixos = lib.mkMerge [
-    ({...}: let
-      lanraragiDir = "/home/niodtn/lanraragi";
-    in {
-      virtualisation.oci-containers.containers = {
-        "lanraragi" = {
-          image = "docker.io/difegue/lanraragi";
-          ports = ["3000:3000"];
-          autoStart = true;
-
-          environment = {
-            LRR_UID = "1000";
-            LRR_GID = "1000";
-          };
-
-          volumes = [
-            "${lanraragiDir}/content:/home/koyomi/lanraragi/content:z"
-            "${lanraragiDir}/database:/home/koyomi/lanraragi/database:z"
-            "${lanraragiDir}/thumb:/home/koyomi/lanraragi/thumb:z"
-          ];
-        };
-      };
-
-      systemd.tmpfiles.rules = [
-        "d ${lanraragiDir} 0755 1000 1000 -"
-        "d ${lanraragiDir}/content 0755 1000 1000 -"
-        "d ${lanraragiDir}/database 0755 1000 1000 -"
-        "d ${lanraragiDir}/thumb 0755 1000 1000 -"
-      ];
-    })
-
     ({pkgs, ...}: let
       lrrReactSrc = pkgs.fetchFromGitHub {
         owner = "hibikikuze4dan";
