@@ -6,9 +6,7 @@ inputs.flake-parts.lib.mkFlake {inherit inputs;} {
     ./configuration.nix
   ];
 
-  inputs = {
-    nixos-wsl = true;
-  };
+  inputs.nixos-wsl = true;
 
   services = {
     openssh = true;
@@ -21,10 +19,12 @@ inputs.flake-parts.lib.mkFlake {inherit inputs;} {
     git = true;
     helix = true;
     atuin = true;
-    zellij = true;
   };
 
-  nixos.docker.lanraragi = true;
+  nixos.docker = {
+    lanraragi = true;
+    szurubooru = true;
+  };
 
   flake.aspects.core.nixos = {config, ...}: {
     host.hostName = baseNameOf ./.;
