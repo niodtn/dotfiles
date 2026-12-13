@@ -67,6 +67,23 @@
           };
         };
       })
+
+      # Backup
+      ({pkgs, ...}: {
+        services.restic.backups.hydrus = {
+          initialize = true;
+          paths = ["/var/lib/containers/hydrus"];
+          repository = "/var/backups/restic-hydrus";
+          passwordFile = "${pkgs.writeText "restic-hydrus-password" "restic-hydrus-password"}";
+          backupPrepareCommand = "${pkgs.systemd}/bin/systemctl stop podman-hydrus.service";
+          backupCleanupCommand = "${pkgs.systemd}/bin/systemctl start podman-hydrus.service";
+          pruneOpts = ["--keep-daily 3"];
+          timerConfig = {
+            OnCalendar = "06:00";
+            Persistent = true;
+          };
+        };
+      })
     ];
   };
 }
