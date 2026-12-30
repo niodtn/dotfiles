@@ -1,12 +1,12 @@
 {lib, ...}: {
   nixos.docker.enable = true;
 
-  flake.aspects.docker.nixos = lib.mkMerge [
+  flake.aspects.nixos.nixos = lib.mkMerge [
     ({...}: let
       stashPort = 9999;
     in {
       virtualisation.oci-containers.containers."stash" = {
-        image = "docker.io/stashapp/stash";
+        image = "docker.io/stashapp/stash:latest";
         ports = ["${toString stashPort}:${toString stashPort}"];
         autoStart = true;
 
@@ -24,13 +24,23 @@
 
     # Mount
     ({config, ...}: let
-      baseDir = "/home/${config.host.userName}/stash";
+      baseDir = "/srv/stash";
     in {
       systemd.tmpfiles.rules = [
         "d ${baseDir} 0755 ${config.host.userName} users -"
-        "d ${baseDir}/config 0755 ${config.host.userName} users -"
-        "d ${baseDir}/data 0755 ${config.host.userName} users -"
-        "d ${baseDir}/metadata 0755 ${config.host.userName} users -"
+        "z ${baseDir} 0755 ${config.host.userName} users -"
+        "d ${baseDir}/config 0770 ${config.host.userName} users -"
+        "z ${baseDir}/config 0770 ${config.host.userName} users -"
+        "d ${baseDir}/data 2755 ${config.host.userName} users -"
+        "z ${baseDir}/data 2755 ${config.host.userName} users -"
+        "d ${baseDir}/metadata 2770 ${config.host.userName} users -"
+        "z ${baseDir}/metadata 2770 ${config.host.userName} users -"
+        "d ${baseDir}/cache 2770 ${config.host.userName} users -"
+        "z ${baseDir}/cache 2770 ${config.host.userName} users -"
+        "d ${baseDir}/blobs 2770 ${config.host.userName} users -"
+        "z ${baseDir}/blobs 2770 ${config.host.userName} users -"
+        "d ${baseDir}/generated 2770 ${config.host.userName} users -"
+        "z ${baseDir}/generated 2770 ${config.host.userName} users -"
       ];
 
       virtualisation.oci-containers.containers."stash" = {
@@ -38,6 +48,9 @@
           "${baseDir}/config:/root/.stash"
           "${baseDir}/data:/data"
           "${baseDir}/metadata:/metadata"
+          "${baseDir}/cache:/cache"
+          "${baseDir}/blobs:/blobs"
+          "${baseDir}/generated:/generated"
         ];
 
         environment = {
